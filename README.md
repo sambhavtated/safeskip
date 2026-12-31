@@ -2,7 +2,7 @@
 
 An attendance planner for students. It shows how many classes you can miss and still meet your attendance target, or how many you must attend to get back to it.
 
-**Live demo:** https://YOUR-USERNAME.github.io/safeskip/
+**Live demo:** https://sambhavtated.github.io/safeskip/
 
 ![SafeSkip showing three subjects with their attendance and advice](screenshot.png)
 
