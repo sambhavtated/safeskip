@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafeSkip: attendance planner</title>
+  <meta name="description" content="See how many classes you can miss and still stay above your attendance target.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>SafeSkip</h1>
+    <p>See how many classes you can miss and still meet your attendance target.</p>
+  </header>
+
+  <main>
+    <form id="form" novalidate>
+      <h2>Add a subject</h2>
+      <div class="fields">
+        <div class="wide">
+          <label for="name">Subject</label>
+          <input id="name" maxlength="60" autocomplete="off">
+        </div>
+        <div>
+          <label for="attended">Attended</label>
+          <input id="attended" type="number" min="0" inputmode="numeric">
+        </div>
+        <div>
+          <label for="held">Held so far</label>
+          <input id="held" type="number" min="0" inputmode="numeric">
+        </div>
+        <button type="submit" class="main">Add</button>
+      </div>
+      <p id="message" role="alert"></p>
+      <p class="note">To correct a subject, add it again with the same name.</p>
+    </form>
+
+    <section id="empty">
+      <p>No subjects yet. Add your first one, or look at an example.</p>
+      <button type="button" id="sample">Try an example</button>
+    </section>
+
+    <section id="list" hidden aria-label="Your subjects">
+      <div class="overview">
+        <div>
+          <p class="note">Overall attendance</p>
+          <p id="overall"></p>
+          <p id="summary"></p>
+        </div>
+        <div class="settings">
+          <div>
+            <label for="target">Target %</label>
+            <input id="target" type="number" min="1" max="100" inputmode="numeric">
+          </div>
+          <div>
+            <label for="planned">If I miss the next</label>
+            <input id="planned" type="number" min="0" value="0" inputmode="numeric">
+          </div>
+        </div>
+      </div>
+      <ul id="subjects"></ul>
+    </section>
+
+    <button type="button" id="undo" hidden>Undo last change</button>
+    <p class="note">Your data is saved only in this browser.</p>
+  </main>
+
+  <script src="planner.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
